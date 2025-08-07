@@ -7,7 +7,10 @@
   let animationFrameId = null;
 
   // Create and dispatch keyboard events
-  function createKeyboardEvent(type, key, keyCode) {
+  function createKeyboardEvent(type) {
+    const key = ' ';
+    const keyCode = 32;
+
     const event = new KeyboardEvent(type, {
       key: key,
       code: 'Space',
@@ -23,7 +26,7 @@
   function injectSpaceKey(isPressed) {
     if (isPressed) {
       // Dispatch keydown event
-      const keydownEvent = createKeyboardEvent('keydown', ' ', 32);
+      const keydownEvent = createKeyboardEvent('keydown');
       document.dispatchEvent(keydownEvent);
       
       // Also try dispatching to the active element if it exists
@@ -34,7 +37,7 @@
       console.log('Gamepad button 7 pressed - Space keydown injected');
     } else {
       // Dispatch keyup event
-      const keyupEvent = createKeyboardEvent('keyup', ' ', 32);
+      const keyupEvent = createKeyboardEvent('keyup');
       document.dispatchEvent(keyupEvent);
       
       // Also try dispatching to the active element if it exists
