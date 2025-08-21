@@ -1,6 +1,9 @@
 # Gamepad Push-to-Talk for Google Meet
 
-This Chromium extension implements push-to-talk for Google Meet using configurable gamepad buttons. When you press any of your configured gamepad buttons, it injects spacebar key events to trigger Google Meet's built-in push-to-talk functionality.
+This Chromium extension implements push-to-talk for Google Meet using
+configurable gamepad buttons. When you press any of your configured gamepad
+buttons, it injects spacebar key events to trigger Google Meet's built-in
+push-to-talk functionality.
 
 ## Features
 
@@ -19,21 +22,29 @@ This Chromium extension implements push-to-talk for Google Meet using configurab
 
 ## Default Behavior
 
-By default, the extension uses button 7 (typically the second right shoulder button on most controllers) for backwards compatibility with the previous version.
+By default, the extension uses button 7 (typically the second right shoulder
+button on most controllers) for backwards compatibility with the previous
+version.
 
 ## Troubleshooting
 
-If you are using the Chromium Flatpak (and possibly other Chromia) you have to give it access to the udev socket for gamepads to work reliably:
+If you are using the Chromium Flatpak (and possibly other Chromia) you have to
+give it access to the udev socket for gamepads to work reliably:
 
     flatpak override --user --filesystem=/run/udev org.chromium.Chromium
 
 Sorry, but I don't make the rules!
 
 If your gamepad isn't being detected:
+
 - Try pressing any button on the gamepad first
 - Make sure the gamepad is properly connected
 - Check the settings page to see if it appears in the "Connected Gamepads" section
 
 ## How It Works
 
-The extension monitors your configured gamepad buttons and injects spacebar keydown/keyup events when they're pressed/released. Google Meet has built-in support for push-to-talk using the spacebar, so this seamlessly integrates with Meet's existing functionality.
+The extension monitors your configured gamepad buttons and injects spacebar
+keydown/keyup events when they're pressed/released. Google Meet has built-in
+support for push-to-talk using the spacebar, so this seamlessly integrates with
+Meet's existing functionality.
+
