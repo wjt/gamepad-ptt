@@ -3,8 +3,9 @@
   'use strict';
 
   let gamepads = {};
-  let button7States = {};
+  let buttonStates = {};
   let animationFrameId = null;
+  let configuredButtons = [7]; // Default to button 7 for backwards compatibility
 
   // Create and dispatch keyboard events
   function createKeyboardEvent(type) {
@@ -59,18 +60,45 @@
       if (gamepad && gamepad.connected) {
         const gamepadId = gamepad.id;
 
-        // Check if we have enough buttons (button 7 = index 7)
-        if (gamepad.buttons && gamepad.buttons.length > 7) {
-          const button7 = gamepad.buttons[7];
-          const isPressed = button7.pressed;
+        // Initialize button states for this gamepad if needed
+        if (!buttonStates[gamepadId]) {
+          buttonStates[gamepadId] = {};
+        }
 
-          // Check if button state changed
-          const previousState = button7States[gamepadId];
+        // Check each configured button
+        let anyButtonPressed = false;
+        for (const buttonIndex of configuredButtons) {
+          if (gamepad.buttons && gamepad.buttons.length > buttonIndex) {
+            const button = gamepad.buttons[buttonIndex];
+            const isPressed = button.pressed;
 
-          if (previousState !== isPressed) {
-            button7States[gamepadId] = isPressed;
-            injectSpaceKey(isPressed);
+            // Check if this specific button state changed
+            const previousState = buttonStates[gamepadId][buttonIndex];
+
+            if (previousState !== isPressed) {
+              buttonStates[gamepadId][buttonIndex] = isPressed;
+              
+              if (isPressed) {
+                anyButtonPressed = true;
+                console.log(`Gamepad button ${buttonIndex} pressed - Space keydown injected`);
+              } else {
+                console.log(`Gamepad button ${buttonIndex} released - Space keyup injected`);
+              }
+            }
+
+            if (isPressed) {
+              anyButtonPressed = true;
+            }
           }
+        }
+
+        // Determine overall push-to-talk state
+        const gamepadPreviousState = buttonStates[gamepadId]._anyPressed || false;
+        const currentState = anyButtonPressed;
+
+        if (gamepadPreviousState !== currentState) {
+          buttonStates[gamepadId]._anyPressed = currentState;
+          injectSpaceKey(currentState);
         }
 
         gamepads[gamepadId] = gamepad;
@@ -85,7 +113,7 @@
   function onGamepadConnected(event) {
     const gamepad = event.gamepad;
     gamepads[gamepad.id] = gamepad;
-    button7States[gamepad.id] = false;
+    buttonStates[gamepad.id] = { _anyPressed: false };
     console.log(`Gamepad connected: ${gamepad.id}`);
 
     // Start polling if not already started
@@ -98,7 +126,7 @@
   function onGamepadDisconnected(event) {
     const gamepad = event.gamepad;
     delete gamepads[gamepad.id];
-    delete button7States[gamepad.id];
+    delete buttonStates[gamepad.id];
     console.log(`Gamepad disconnected: ${gamepad.id}`);
 
     // Stop polling if no gamepads connected
@@ -108,9 +136,24 @@
     }
   }
 
+  // Load settings from background script
+  async function loadSettings() {
+    try {
+      const response = await chrome.runtime.sendMessage({ action: 'getSettings' });
+      configuredButtons = response.gamepadButtons || [7];
+      console.log('Loaded configured buttons:', configuredButtons);
+    } catch (error) {
+      console.error('Error loading settings, using default button 7:', error);
+      configuredButtons = [7];
+    }
+  }
+
   // Initialize when DOM is ready
-  function initialize() {
+  async function initialize() {
     console.log('Gamepad Push-to-Talk extension loaded for Google Meet');
+
+    // Load settings first
+    await loadSettings();
 
     // Add event listeners for gamepad connection/disconnection
     window.addEventListener('gamepadconnected', onGamepadConnected);
@@ -122,7 +165,7 @@
       const gamepad = existingGamepads[i];
       if (gamepad && gamepad.connected) {
         gamepads[gamepad.id] = gamepad;
-        button7States[gamepad.id] = false;
+        buttonStates[gamepad.id] = { _anyPressed: false };
         console.log(`Found connected gamepad: ${gamepad.id}`);
       }
     }

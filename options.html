@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamepad Push-to-Talk Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎮 Gamepad Push-to-Talk Settings</h1>
+      <p>Configure which gamepad buttons trigger push-to-talk in Google Meet</p>
+    </header>
+
+    <main>
+      <section class="current-buttons">
+        <h2>Current Push-to-Talk Buttons</h2>
+        <div id="buttonList" class="button-list">
+          <!-- Buttons will be populated here -->
+        </div>
+        <div class="no-buttons" id="noButtons" style="display: none;">
+          <p>No buttons configured. Add a button below to get started.</p>
+        </div>
+      </section>
+
+      <section class="add-button">
+        <h2>Add New Button</h2>
+        <div class="binding-section">
+          <div class="gamepad-status" id="gamepadStatus">
+            <p>🔌 Connect a gamepad to begin button binding</p>
+          </div>
+          
+          <div class="binding-controls" id="bindingControls" style="display: none;">
+            <p class="instruction">Press any button on your gamepad to bind it:</p>
+            <button id="startBinding" class="btn btn-primary">Start Binding</button>
+            <button id="cancelBinding" class="btn btn-secondary" style="display: none;">Cancel</button>
+            <div class="binding-status" id="bindingStatus"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gamepad-info">
+        <h2>Connected Gamepads</h2>
+        <div id="gamepadList" class="gamepad-list">
+          <!-- Gamepad info will be populated here -->
+        </div>
+      </section>
+
+      <section class="help">
+        <h2>Help</h2>
+        <div class="help-content">
+          <h3>How to use:</h3>
+          <ol>
+            <li>Connect your gamepad to your computer</li>
+            <li>Click "Start Binding" and press the button you want to use</li>
+            <li>The button will be added to your push-to-talk buttons</li>
+            <li>Use the configured buttons in Google Meet for push-to-talk</li>
+          </ol>
+          
+          <h3>Tips:</h3>
+          <ul>
+            <li>You can bind multiple buttons - any of them will work as push-to-talk</li>
+            <li>Button numbers may vary between different gamepad models</li>
+            <li>The default button 7 is typically a shoulder button on most controllers</li>
+            <li>Changes are saved automatically and apply immediately</li>
+          </ul>
+
+          <h3>Troubleshooting:</h3>
+          <ul>
+            <li>If your gamepad isn't detected, try pressing any button on it first</li>
+            <li>For Flatpak Chromium users, you may need to run: <code>flatpak override --user --filesystem=/run/udev org.chromium.Chromium</code></li>
+            <li>Make sure your gamepad is properly connected before opening Google Meet</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="status-message" id="statusMessage"></div>
+      <button id="resetSettings" class="btn btn-danger">Reset to Defaults</button>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

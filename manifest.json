@@ -1,13 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Gamepad Push-to-Talk for Google Meet",
-  "version": "1.0",
-  "description": "Use gamepad button 7 as push-to-talk in Google Meet",
+  "version": "1.1",
+  "description": "Use configurable gamepad buttons as push-to-talk in Google Meet",
   "content_scripts": [
     {
       "matches": ["https://meet.google.com/*"],
       "js": ["content.js"],
       "run_at": "document_start"
     }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "storage"
   ]
 }
